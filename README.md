@@ -6,6 +6,8 @@ API para gestionar clientes, productos, pedidos y facturas de una pequeña tiend
 
 ![Web en Angular: marcar un pedido como entregado, ver su factura y abrir el PDF](docs/demo.gif)
 
+**[Probar la demo en internet](https://tienda-api-x6y5.onrender.com)** · usuario `demo`, contraseña `demo1234` · [documentación de la API](https://tienda-api-x6y5.onrender.com/docs). Está en el plan gratis de Render: si nadie la ha usado en un rato, tarda un minuto en despertar. En la demo los correos no se envían; las facturas sí se generan y se descargan en PDF.
+
 - **Facturas sin números repetidos ni huecos:** cuando un pedido pasa a «entregado» se emite su factura (`2026-A-000001`, `2026-A-000002`…). Aunque lleguen muchos pedidos a la vez, cada uno espera su turno para coger número.
 - **Probado con una base de datos de verdad:** las pruebas arrancan PostgreSQL con Testcontainers. Una de ellas emite 20 facturas a la vez y comprueba que salen numeradas del 1 al 20.
 - **Inicio de sesión con Spring Security y JWT:** sin token la API responde 401; la web en Angular inicia sesión, guarda el token y lo envía en cada llamada.
