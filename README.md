@@ -4,7 +4,7 @@
 
 API para gestionar clientes, productos, pedidos y facturas de una pequeña tienda online, con una web en Angular para usarla. Hecha con Spring Boot 3, Java 21, JPA, PostgreSQL y Angular.
 
-![Pantalla de pedidos de la web en Angular](docs/web-pedidos.png)
+![Web en Angular: marcar un pedido como entregado, ver su factura y abrir el PDF](docs/demo.gif)
 
 - **Facturas sin números repetidos ni huecos:** cuando un pedido pasa a «entregado» se emite su factura (`2026-A-000001`, `2026-A-000002`…). Aunque lleguen muchos pedidos a la vez, cada uno espera su turno para coger número.
 - **Probado con una base de datos de verdad:** las pruebas arrancan PostgreSQL con Testcontainers. Una de ellas emite 20 facturas a la vez y comprueba que salen numeradas del 1 al 20.
@@ -56,6 +56,10 @@ Pruebas: `./mvnw test` (API, necesita Docker para Testcontainers) y `cd web && n
    `POST /api/auth/login` comprueba el usuario (contraseña guardada con BCrypt en la tabla `usuarios`) y devuelve un token firmado que caduca a las 2 horas. Spring Security lo valida en cada llamada a `/api/**` con el soporte de *resource server* de Spring, sin librerías JWT aparte. La web de Angular lo añade con un *interceptor* y, si la API responde 401, cierra la sesión y vuelve a la pantalla de entrada.
 
 ## Capturas
+
+Pedidos en la web en Angular:
+
+![Pantalla de pedidos](docs/web-pedidos.png)
 
 Facturas en la web, con descarga del PDF:
 
