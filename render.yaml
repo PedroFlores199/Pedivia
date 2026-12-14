@@ -1,0 +1,32 @@
+# Demo publicada en Render: la API sirve también la web de Angular (ver Dockerfile).
+services:
+  - type: web
+    name: tienda-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /v3/api-docs
+    envVars:
+      - key: DB_HOST
+        fromDatabase: { name: tienda-db, property: host }
+      - key: DB_PORT
+        fromDatabase: { name: tienda-db, property: port }
+      - key: DB_NAME
+        fromDatabase: { name: tienda-db, property: database }
+      - key: DB_USER
+        fromDatabase: { name: tienda-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: tienda-db, property: password }
+      - key: JWT_SECRETO
+        generateValue: true
+      - key: DEMO_DATOS
+        value: "true"
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xmx220m -Xss512k -XX:+UseSerialGC -XX:MaxMetaspaceSize=140m -XX:ReservedCodeCacheSize=40m -XX:TieredStopAtLevel=1"
+
+databases:
+  - name: tienda-db
+    plan: free
+    region: frankfurt
+    databaseName: tienda
+    user: tienda
