@@ -2,7 +2,14 @@
 
 ![CI](https://github.com/PedroFlores199/Tienda-API/actions/workflows/ci.yml/badge.svg)
 
-Esta es una API para gestionar clientes, productos, pedidos y facturación de una pequeña tienda online. 
+API para gestionar clientes, productos, pedidos y facturas de una pequeña tienda online. Hecha con Spring Boot 3, Java 21, JPA y PostgreSQL.
+
+![Mapa de la API en Swagger](docs/swagger.jpg)
+
+- **Facturas sin números repetidos ni huecos:** cuando un pedido pasa a «entregado» se emite su factura (`2026-A-000001`, `2026-A-000002`…). Aunque lleguen muchos pedidos a la vez, cada uno espera su turno para coger número.
+- **Probado con una base de datos de verdad:** las pruebas arrancan PostgreSQL con Testcontainers. Una de ellas emite 20 facturas a la vez y comprueba que salen numeradas del 1 al 20.
+- **Integración continua:** GitHub Actions compila el proyecto y pasa las pruebas en cada cambio.
+- **Además:** cada factura se genera en PDF y se envía por correo al cliente, y las de un mes se pueden descargar en CSV.
 
 ## Requisitos Previos
 - Docker y Docker Compose
@@ -32,4 +39,6 @@ La documentación de la API está disponible en:
    Para garantizar la inmutabilidad legal de las facturas (si el cliente cambia su dirección en el futuro, la factura antigua no debe cambiar), la entidad `Factura` no guarda únicamente la relación `@ManyToOne` con `Cliente`, sino que guarda copias exactas del nombre, NIF, dirección e email en el instante de su emisión. De la misma manera ocurre con las `LineaFactura`, asegurando un snapshot en el momento `ENTREGADO`.
 
 ## Capturas
-*(Añadir aquí las capturas requeridas de las peticiones de Postman / Swagger / Mailpit)*
+Correo de la factura recibido en Mailpit, con el PDF adjunto, después de pasar un pedido a «entregado»:
+
+![Correo de la factura en Mailpit](docs/mailpit.png)
