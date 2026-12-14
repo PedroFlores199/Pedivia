@@ -1,0 +1,74 @@
+:root {
+  --negro: #1a1a1a;
+  --gris: #6b6b6b;
+  --linea: #e3e3e3;
+  --fondo: #f7f6f3;
+  --crema: #f2f0eb;
+  --acento: #2f5bd3;
+  --rojo: #b42318;
+  --verde: #1e7a46;
+  color: var(--negro);
+  background: var(--fondo);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 15px;
+}
+
+body { margin: 0; }
+
+button {
+  font: inherit; font-size: 14px; cursor: pointer; border-radius: 8px;
+  padding: 7px 12px; border: 1px solid var(--negro); background: var(--negro); color: #fff;
+}
+button.secundario { background: #fff; color: var(--negro); border-color: var(--linea); }
+button:disabled { opacity: .5; cursor: default; }
+
+.logo {
+  display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 6px;
+  background: var(--crema); color: var(--negro); font-weight: 700; font-size: 13px;
+}
+
+.barra { background: #fff; border-bottom: 1px solid var(--linea); }
+.barra-dentro {
+  max-width: 1040px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 32px;
+}
+.marca { display: flex; align-items: center; gap: 10px; font-weight: 600; color: inherit; text-decoration: none; }
+.barra nav { display: flex; gap: 6px; flex: 1; }
+.barra nav a { padding: 6px 12px; border-radius: 8px; color: var(--gris); text-decoration: none; }
+.barra nav a.activo { background: var(--crema); color: var(--negro); font-weight: 600; }
+.usuario { display: flex; align-items: center; gap: 12px; color: var(--gris); font-size: 14px; }
+
+.contenido { max-width: 1040px; margin: 0 auto; padding: 32px 24px 48px; }
+.cabecera { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 20px; flex-wrap: wrap; }
+.cabecera h1 { margin: 0; font-size: 26px; }
+.sub { margin: 4px 0 0; color: var(--gris); }
+.filtro { display: flex; align-items: flex-end; gap: 8px; font-size: 13px; font-weight: 600; }
+.filtro label { display: flex; flex-direction: column; gap: 4px; }
+.filtro select, .filtro input {
+  font: inherit; font-weight: 400; padding: 7px 10px; border: 1px solid var(--linea); border-radius: 8px; background: #fff;
+}
+.filtro:has(select) { flex-direction: column; align-items: stretch; gap: 4px; }
+
+.tabla-caja { background: #fff; border: 1px solid var(--linea); border-radius: 12px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th {
+  text-align: left; font-size: 12px; font-weight: 500; color: var(--gris);
+  padding: 12px 16px; border-bottom: 1px solid var(--negro);
+}
+td { padding: 12px 16px; border-bottom: 1px solid var(--linea); white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.fuerte { font-weight: 600; }
+.acciones { text-align: right; }
+.acciones button + button { margin-left: 6px; }
+.vacio { text-align: center; color: var(--gris); padding: 32px; }
+
+.chip { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--crema); }
+.chip[data-estado='PAGADO'] { background: #e8eefc; color: var(--acento); }
+.chip[data-estado='ENVIADO'] { background: #fdf3e1; color: #8a5a00; }
+.chip[data-estado='ENTREGADO'] { background: #e6f4ec; color: var(--verde); }
+.chip[data-estado='CANCELADO'] { background: #fdecea; color: var(--rojo); }
+
+.aviso { background: #e6f4ec; color: var(--verde); padding: 10px 14px; border-radius: 8px; margin: 0 0 16px; }
+.aviso.mal { background: #fdecea; color: var(--rojo); }
+
+.paginas { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 16px; color: var(--gris); font-size: 14px; }

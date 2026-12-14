@@ -2,33 +2,47 @@
 
 ![CI](https://github.com/PedroFlores199/Tienda-API/actions/workflows/ci.yml/badge.svg)
 
-API para gestionar clientes, productos, pedidos y facturas de una pequeña tienda online. Hecha con Spring Boot 3, Java 21, JPA y PostgreSQL.
+API para gestionar clientes, productos, pedidos y facturas de una pequeña tienda online, con una web en Angular para usarla. Hecha con Spring Boot 3, Java 21, JPA, PostgreSQL y Angular.
 
-![Mapa de la API en Swagger](docs/swagger.jpg)
+![Pantalla de pedidos de la web en Angular](docs/web-pedidos.png)
 
 - **Facturas sin números repetidos ni huecos:** cuando un pedido pasa a «entregado» se emite su factura (`2026-A-000001`, `2026-A-000002`…). Aunque lleguen muchos pedidos a la vez, cada uno espera su turno para coger número.
 - **Probado con una base de datos de verdad:** las pruebas arrancan PostgreSQL con Testcontainers. Una de ellas emite 20 facturas a la vez y comprueba que salen numeradas del 1 al 20.
-- **Integración continua:** GitHub Actions compila el proyecto y pasa las pruebas en cada cambio.
+- **Inicio de sesión con Spring Security y JWT:** sin token la API responde 401; la web en Angular inicia sesión, guarda el token y lo envía en cada llamada.
+- **Integración continua:** GitHub Actions compila la API y la web y pasa las pruebas de las dos en cada cambio.
 - **Además:** cada factura se genera en PDF y se envía por correo al cliente, y las de un mes se pueden descargar en CSV.
 
-## Requisitos Previos
-- Docker y Docker Compose
-- Java 21
+## Probarlo
 
-## Levantar el entorno
-Para levantar la base de datos PostgreSQL y Mailpit (para atrapar los correos electrónicos simulados):
+Hace falta Docker. Con un solo comando se arrancan la base de datos, el correo de prueba (Mailpit) y la API con la web dentro:
+
 ```bash
-docker compose up -d
+docker compose up --build
 ```
 
-Para levantar la aplicación:
+- Web: [http://localhost:8080](http://localhost:8080) · usuario `demo`, contraseña `demo1234`
+- Documentación de la API (Swagger): [http://localhost:8080/docs](http://localhost:8080/docs). Primero `POST /api/auth/login`, y el token se pega en «Authorize».
+- Correos enviados (Mailpit): [http://localhost:8025](http://localhost:8025)
+
+### Para desarrollar
+
+Con Java 21 y Node 22:
+
 ```bash
-./mvnw spring-boot:run
+docker compose up -d postgres mailpit   # base de datos y correo
+./mvnw spring-boot:run                   # API en el puerto 8080
+cd web && npm install && npm start       # web en http://localhost:4200
 ```
 
-## OpenAPI
-La documentación de la API está disponible en:
-[http://localhost:8080/docs](http://localhost:8080/docs)
+Pruebas: `./mvnw test` (API, necesita Docker para Testcontainers) y `cd web && npx ng test --watch=false` (web).
+
+### Configuración
+
+| Variable | Para qué | Valor por defecto |
+| --- | --- | --- |
+| `JWT_SECRETO` | Clave con la que se firman los tokens (mínimo 32 caracteres) | una de desarrollo; **cambiarla en producción** |
+| `DEMO_USUARIO` / `DEMO_CLAVE` | Usuario que se crea al arrancar si no existe | `demo` / `demo1234` |
+| `CORS_ORIGENES` | Webs que pueden llamar a la API desde otro dominio | `http://localhost:4200` |
 
 ## Decisiones Técnicas
 
@@ -38,7 +52,19 @@ La documentación de la API está disponible en:
 2. **Copia de los datos del cliente en la factura**
    Para garantizar la inmutabilidad legal de las facturas (si el cliente cambia su dirección en el futuro, la factura antigua no debe cambiar), la entidad `Factura` no guarda únicamente la relación `@ManyToOne` con `Cliente`, sino que guarda copias exactas del nombre, NIF, dirección e email en el instante de su emisión. De la misma manera ocurre con las `LineaFactura`, asegurando un snapshot en el momento `ENTREGADO`.
 
+3. **Inicio de sesión con JWT y sin sesiones en el servidor**
+   `POST /api/auth/login` comprueba el usuario (contraseña guardada con BCrypt en la tabla `usuarios`) y devuelve un token firmado que caduca a las 2 horas. Spring Security lo valida en cada llamada a `/api/**` con el soporte de *resource server* de Spring, sin librerías JWT aparte. La web de Angular lo añade con un *interceptor* y, si la API responde 401, cierra la sesión y vuelve a la pantalla de entrada.
+
 ## Capturas
+
+Facturas en la web, con descarga del PDF:
+
+![Pantalla de facturas](docs/web-facturas.png)
+
+Mapa de la API en Swagger:
+
+![Mapa de la API en Swagger](docs/swagger.jpg)
+
 Correo de la factura recibido en Mailpit, con el PDF adjunto, después de pasar un pedido a «entregado»:
 
 ![Correo de la factura en Mailpit](docs/mailpit.png)
