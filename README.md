@@ -42,3 +42,7 @@ La documentación de la API está disponible en:
 Correo de la factura recibido en Mailpit, con el PDF adjunto, después de pasar un pedido a «entregado»:
 
 ![Correo de la factura en Mailpit](docs/mailpit.png)
+
+Factura en PDF que genera la API (la misma que va adjunta en el correo y que se descarga en `GET /api/facturas/{id}/pdf`). Los datos de la tienda que la emite son de ejemplo y se cambian en `application.properties` (`tienda.emisor.*`):
+
+![Factura en PDF](docs/factura.png)
