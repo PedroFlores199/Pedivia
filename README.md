@@ -6,7 +6,7 @@ API para gestionar clientes, productos, pedidos y facturas de una pequeña tiend
 
 ![Web en Angular: marcar un pedido como entregado, ver su factura y abrir el PDF](docs/demo.gif)
 
-**[Probar la demo en internet](https://tienda-api-x6y5.onrender.com)** · usuario `demo`, contraseña `demo1234` · [documentación de la API](https://tienda-api-x6y5.onrender.com/docs). Está en el plan gratis de Render: si nadie la ha usado en un rato, tarda un minuto en despertar. En la demo los correos no se envían; las facturas sí se generan y se descargan en PDF.
+**[Probar la demo en internet](https://tienda-api-x6y5.onrender.com)** · usuario `demo`, contraseña `demo1234` · [documentación de la API](https://tienda-api-x6y5.onrender.com/docs). Está en el plan gratis de Render, con la base de datos en Neon: si nadie la ha usado en un rato, tarda uno o dos minutos en despertar. En la demo los correos no se envían; las facturas sí se generan y se descargan en PDF.
 
 - **Facturas sin números repetidos ni huecos:** cuando un pedido pasa a «entregado» se emite su factura (`2026-A-000001`, `2026-A-000002`…). Aunque lleguen muchos pedidos a la vez, cada uno espera su turno para coger número.
 - **Probado con una base de datos de verdad:** las pruebas arrancan PostgreSQL con Testcontainers. Una de ellas emite 20 facturas a la vez y comprueba que salen numeradas del 1 al 20.
@@ -42,6 +42,8 @@ Pruebas: `./mvnw test` (API, necesita Docker para Testcontainers) y `cd web && n
 
 | Variable | Para qué | Valor por defecto |
 | --- | --- | --- |
+| `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` | Conexión con PostgreSQL | la de `compose.yaml` |
+| `DB_SSLMODE` | Cifrado de esa conexión (`require` para obligar a que vaya cifrada) | `prefer` |
 | `JWT_SECRETO` | Clave con la que se firman los tokens (mínimo 32 caracteres) | una de desarrollo; **cambiarla en producción** |
 | `DEMO_USUARIO` / `DEMO_CLAVE` | Usuario que se crea al arrancar si no existe | `demo` / `demo1234` |
 | `CORS_ORIGENES` | Webs que pueden llamar a la API desde otro dominio | `http://localhost:4200` |
