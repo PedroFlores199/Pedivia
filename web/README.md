@@ -1,4 +1,4 @@
-# Web de Tienda API (Angular)
+# Web de Pedivia (Angular)
 
 Pantallas para iniciar sesión, ver y avanzar pedidos y consultar facturas (con descarga del PDF). Usa la API de la carpeta de arriba.
 

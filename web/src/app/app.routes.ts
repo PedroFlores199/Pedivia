@@ -5,9 +5,9 @@ import { Login } from './paginas/login';
 import { Pedidos } from './paginas/pedidos';
 
 export const routes: Routes = [
-  { path: 'login', component: Login, title: 'Iniciar sesión · Tienda Demo' },
-  { path: 'pedidos', component: Pedidos, canActivate: [conSesion], title: 'Pedidos · Tienda Demo' },
-  { path: 'facturas', component: Facturas, canActivate: [conSesion], title: 'Facturas · Tienda Demo' },
+  { path: 'login', component: Login, title: 'Iniciar sesión · Pedivia' },
+  { path: 'pedidos', component: Pedidos, canActivate: [conSesion], title: 'Pedidos · Pedivia' },
+  { path: 'facturas', component: Facturas, canActivate: [conSesion], title: 'Facturas · Pedivia' },
   { path: '', pathMatch: 'full', redirectTo: 'pedidos' },
   { path: '**', redirectTo: 'pedidos' },
 ];
