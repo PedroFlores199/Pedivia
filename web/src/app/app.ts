@@ -9,7 +9,7 @@ import { Sesion } from './core/sesion';
     @if (sesion.iniciada()) {
       <header class="barra">
         <div class="barra-dentro">
-          <a class="marca" routerLink="/pedidos"><span class="logo">TD</span> Tienda Demo</a>
+          <a class="marca" routerLink="/pedidos"><span class="logo">Pv</span> Pedivia</a>
           <nav>
             <a routerLink="/pedidos" routerLinkActive="activo">Pedidos</a>
             <a routerLink="/facturas" routerLinkActive="activo">Facturas</a>

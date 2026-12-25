@@ -1,6 +1,6 @@
-# Tienda API
+# Pedivia
 
-![CI](https://github.com/PedroFlores199/Tienda-API/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/PedroFlores199/Pedivia/actions/workflows/ci.yml/badge.svg)
 
 API para gestionar clientes, productos, pedidos y facturas de una pequeña tienda online, con una web en Angular para usarla. Hecha con Spring Boot 3, Java 21, JPA, PostgreSQL y Angular.
 

@@ -10,7 +10,7 @@ import { Sesion } from '../core/sesion';
   template: `
     <main class="login">
       <form class="tarjeta" (ngSubmit)="entrar()" #f="ngForm">
-        <div class="marca"><span class="logo">TD</span> Tienda Demo</div>
+        <div class="marca"><span class="logo">Pv</span> Pedivia</div>
         <h1>Iniciar sesión</h1>
         <p class="sub">Pedidos y facturas de la tienda.</p>
 
